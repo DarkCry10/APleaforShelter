@@ -232,6 +232,33 @@ body {
   overflow: hidden;
   border: 1px solid var(--bg-card-border);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  position: relative;
+  isolation: isolate;
+}
+
+/* La firma del generador se oculta como dato de origen reservado.
+   El sello CCTV, la hora y las marcas de encuadre permanecen visibles. */
+.evidence-media::after {
+  content: "ORIGEN REDACTADO";
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(112px, 17%, 148px);
+  min-height: 21px;
+  padding: 3px 6px;
+  background: rgba(3, 5, 8, 0.97);
+  border: 1px solid rgba(132, 146, 166, 0.4);
+  border-left: 2px solid var(--danger-red);
+  color: var(--text-muted);
+  font: 600 0.48rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .evidence-media img {
@@ -271,21 +298,34 @@ body {
 }
 
 .player-buttons {
-  font-size: 0.85rem;
-  letter-spacing: 0.18em;
-  opacity: 0.85;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  opacity: 0.9;
+  flex-shrink: 0;
 }
 
-.player-unavailable {
-  color: var(--warning-amber);
-  border: 1px dashed rgba(245, 158, 11, 0.42);
-  border-radius: 4px;
-  padding: 3px 7px;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  opacity: 0.9;
-  white-space: nowrap;
+.player-control {
+  width: 23px;
+  height: 23px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(132, 146, 166, 0.42);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--text-main);
+}
+
+.player-control svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
 
 .track-quote {
